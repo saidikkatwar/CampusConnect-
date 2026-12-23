@@ -19,6 +19,27 @@ import colors from '../theme/colors';
 
 const DashboardScreen = ({navigation}: any) => {
   const [studentName, setStudentName] = useState('Student');
+  const subjects = [
+   {name: 'Mobile App Development', attended: 38, total: 42},
+   {name: 'Machine Learning', attended: 35, total: 40},
+   {name: 'Cloud Computing', attended: 30, total: 36},
+   {name: 'Software Testing', attended: 32, total: 35},
+   {name: 'Database Management', attended: 28, total: 32},
+  ];
+
+  const totalAttended = subjects.reduce(
+    (sum, subject) => sum + subject.attended,
+    0,
+  );
+
+  const totalClasses = subjects.reduce(
+    (sum, subject) => sum + subject.total,
+    0,
+  );
+
+  const overallAttendance = (
+    (totalAttended / totalClasses) * 100
+  ).toFixed(1);
 
   useEffect(() => {
     const loadStudentProfile = async () => {
@@ -74,7 +95,7 @@ const DashboardScreen = ({navigation}: any) => {
       <View style={styles.content}>
         <View style={styles.attendanceCard}>
           <Text style={styles.cardLabel}>Overall Attendance</Text>
-          <Text style={styles.percentage}>85%</Text>
+          <Text style={styles.percentage}>{overallAttendance}%</Text>
           <Text style={styles.cardHint}>Keep up the great work!</Text>
         </View>
 
