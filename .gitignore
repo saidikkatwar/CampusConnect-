@@ -85,3 +85,6 @@ replay_pid*.log
 .env
 .env.*
 !.env.example
+
+# Release signing credentials
+android/keystore.properties
